@@ -38,19 +38,19 @@ Data should also be standardized (e.g., using `StandardScaler`) to avoid biases 
 # Logistic Regression
 Logistic regression is a **classification** model that learns a linear equation. For example:
 
-\[ z = a \cdot x_1 + b \cdot x_2 + \ldots + f \]
+ z=a*(x1)+b*(x2)+......+f
 
-Here, \( z \) can take any real value. To convert \( z \) into a probability, the **sigmoid function** is used. The sigmoid function outputs values between 0 and 1 and is defined as:
+Here, z can take any real value. To convert z into a probability, the **sigmoid function** is used. The sigmoid function outputs values between 0 and 1 and is defined as:
 
-\[ f(z) = \frac{1}{1 + e^{-z}} \]
+![image](https://github.com/user-attachments/assets/6813731d-71f7-49d9-96b5-f082a9382182)
 
 In Scikit-learn, logistic regression is implemented using **`LogisticRegression`**. Probabilities can be accessed with `predict_proba`.
 
 Logistic regression includes **L2 regularization** (similar to ridge regression). The regularization strength is controlled by the **C** parameter (inverse of alpha). Smaller values of C imply stronger regularization.
 
-For **multiclass classification**, logistic regression uses the **softmax** function. For class \( i \), the probability is calculated as:
+For **multiclass classification**, logistic regression uses the **softmax** function. For class i , the probability is calculated as:
 
-\[ s_i = \frac{e^{z_i}}{\sum_{j} e^{z_j}} \]
+s1 = ![image](https://github.com/user-attachments/assets/39c922cb-cb95-4bdb-918f-75f94b565102)
 
 ---
 
@@ -72,15 +72,15 @@ Neural networks typically use **mini-batch gradient descent** due to large datas
 # Loss Function
 A **loss function** measures the model's error. Lower values indicate better performance. Examples include:
 - **Logistic loss** (for binary classification):
-  \[ -\log(p) \], where \( p \) is the predicted probability of the correct class.
+   -log(p), where  p  is the predicted probability of the correct class.
 - **Cross-entropy loss** (for multiclass classification).
 - **Mean absolute error (MAE)** or **mean squared error (MSE)** (for regression).
 
 Scikit-learn’s **`SGDClassifier`** supports mini-batch learning. Its default loss is **hinge loss**, commonly used for SVMs:
 
-\[ \text{max}(0, 1 - y \cdot \hat{y}) \]
+loss={0,1-(y1*y)}
 
-where \( y \) is the true label and \( \hat{y} \) is the predicted value.
+where (y) is the true label and ( y1) is the predicted value.
 
 ---
 
