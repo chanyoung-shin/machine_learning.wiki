@@ -100,11 +100,15 @@ Visualization parameters:
 
 **Gini impurity** measures node purity:
 
-\[ 1 - (\text{negative proportion})^2 - (\text{positive proportion})^2 \]
+\[
+1 - (\text{negative proportion})^2 - (\text{positive proportion})^2
+\]
 
 Alternatively, **entropy** can measure impurity:
 
-\[ - p(\text{negative}) \log_2(p(\text{negative})) - p(\text{positive}) \log_2(p(\text{positive})) \]
+\[
+- p(\text{negative}) \log_2(p(\text{negative})) - p(\text{positive}) \log_2(p(\text{positive}))
+\]
 
 Pruning (e.g., setting `max_depth`) prevents overfitting. Feature scaling is unnecessary for decision trees.
 
