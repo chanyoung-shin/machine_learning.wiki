@@ -100,15 +100,14 @@ Visualization parameters:
 
 **Gini impurity** measures node purity:
 
-\[
+$$
 1 - (\text{negative proportion})^2 - (\text{positive proportion})^2
-\]
+$$
 
 Alternatively, **entropy** can measure impurity:
 
-\[
-- p(\text{negative}) \log_2(p(\text{negative})) - p(\text{positive}) \log_2(p(\text{positive}))
-\]
+$$- p(\text{negative}) \cdot \log_2(p(\text{negative})) - p(\text{positive}) \cdot \log_2(p(\text{positive}))$$
+
 
 Pruning (e.g., setting `max_depth`) prevents overfitting. Feature scaling is unnecessary for decision trees.
 
@@ -144,7 +143,7 @@ Scikit-learn’s **`cross_validate`** automates this process. Note that data shu
 
 ## Features of Random Forests
 - During training, a random subset of features is selected at each split:
-  - For classification tasks, the number of features is \( \sqrt{\text{total features}} \).
+  - For classification tasks, the number of features is $$\sqrt{\text{total features}}$$.
   - For regression tasks, all features are considered.
 - Predictions are made by aggregating results:
   - **Classification**: Majority voting or average probabilities.
