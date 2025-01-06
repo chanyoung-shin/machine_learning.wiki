@@ -38,19 +38,19 @@ Data should also be standardized (e.g., using `StandardScaler`) to avoid biases 
 # Logistic Regression
 Logistic regression is a **classification** model that learns a linear equation. For example:
 
-**z = a * x1 + b * x2 + ... + f**
+\[ z = a \cdot x_1 + b \cdot x_2 + \ldots + f \]
 
-Here, \(z\) can take any real value. To convert \(z\) into a probability, the **sigmoid function** is used. The sigmoid function outputs values between 0 and 1 and is defined as:
+Here, \( z \) can take any real value. To convert \( z \) into a probability, the **sigmoid function** is used. The sigmoid function outputs values between 0 and 1 and is defined as:
 
-**f(z) = 1 / (1 + e^{-z})**
+\[ f(z) = \frac{1}{1 + e^{-z}} \]
 
 In Scikit-learn, logistic regression is implemented using **`LogisticRegression`**. Probabilities can be accessed with `predict_proba`.
 
 Logistic regression includes **L2 regularization** (similar to ridge regression). The regularization strength is controlled by the **C** parameter (inverse of alpha). Smaller values of C imply stronger regularization.
 
-For **multiclass classification**, logistic regression uses the **softmax** function. For class \(i\), the probability is calculated as:
+For **multiclass classification**, logistic regression uses the **softmax** function. For class \( i \), the probability is calculated as:
 
-**s_i = e^{z_i} / \sum_{j} e^{z_j}**
+\[ s_i = \frac{e^{z_i}}{\sum_{j} e^{z_j}} \]
 
 ---
 
@@ -72,15 +72,15 @@ Neural networks typically use **mini-batch gradient descent** due to large datas
 # Loss Function
 A **loss function** measures the model's error. Lower values indicate better performance. Examples include:
 - **Logistic loss** (for binary classification):
-  **\(-\log(p)\)**, where \(p\) is the predicted probability of the correct class.
+  \[ -\log(p) \], where \( p \) is the predicted probability of the correct class.
 - **Cross-entropy loss** (for multiclass classification).
 - **Mean absolute error (MAE)** or **mean squared error (MSE)** (for regression).
 
 Scikit-learn’s **`SGDClassifier`** supports mini-batch learning. Its default loss is **hinge loss**, commonly used for SVMs:
 
-**max(0, 1 - y \cdot \hat{y})**
+\[ \text{max}(0, 1 - y \cdot \hat{y}) \]
 
-where \(y\) is the true label and \(\hat{y}\) is the predicted value.
+where \( y \) is the true label and \( \hat{y} \) is the predicted value.
 
 ---
 
@@ -100,11 +100,11 @@ Visualization parameters:
 
 **Gini impurity** measures node purity:
 
-**1 - (negative proportion)^2 - (positive proportion)^2**
+\[ 1 - (\text{negative proportion})^2 - (\text{positive proportion})^2 \]
 
 Alternatively, **entropy** can measure impurity:
 
-**- p(negative) \log_2(p(negative)) - p(positive) \log_2(p(positive))**
+\[ - p(\text{negative}) \log_2(p(\text{negative})) - p(\text{positive}) \log_2(p(\text{positive})) \]
 
 Pruning (e.g., setting `max_depth`) prevents overfitting. Feature scaling is unnecessary for decision trees.
 
@@ -136,35 +136,48 @@ Scikit-learn’s **`cross_validate`** automates this process. Note that data shu
 ---
 
 # Random Forest
-**Random forests** ensemble multiple decision trees for improved accuracy. Each tree is trained on a random subset of data (bootstrap sampling).
+**Random forests** are an ensemble method that creates multiple decision trees, combining their results to improve accuracy and robustness. Each tree is trained on a random subset of data, generated using **bootstrap sampling** (random sampling with replacement). This ensures diversity among trees.
 
-Features:
-- Classification uses \(\sqrt{	ext{total features}}\) at each split.
-- Regression uses all features.
-- Predictions are aggregated (majority vote for classification, average for regression).
+## Features of Random Forests
+- During training, a random subset of features is selected at each split:
+  - For classification tasks, the number of features is \( \sqrt{\text{total features}} \).
+  - For regression tasks, all features are considered.
+- Predictions are made by aggregating results:
+  - **Classification**: Majority voting or average probabilities.
+  - **Regression**: Averaging predictions.
 
-Scikit-learn’s random forests support **OOB (out-of-bag) scores**, evaluating performance on unseen samples.
+## Advantages
+- Handles both classification and regression tasks.
+- Reduces overfitting by averaging multiple trees.
+- Automatically handles feature importance ranking.
+
+## Out-of-Bag (OOB) Error
+Random forests utilize samples left out during bootstrap sampling (OOB samples) to validate model performance. This provides an internal estimate of generalization error without needing a separate validation set.
 
 ---
 
 # Gradient Boosting
-**Gradient boosting** builds an ensemble of shallow decision trees, each correcting the errors of its predecessor. Scikit-learn’s **`GradientBoostingClassifier`** uses trees with depth 3 by default, offering robustness against overfitting.
+**Gradient boosting** builds an ensemble of shallow decision trees, with each tree correcting the errors of its predecessors. Scikit-learn’s **`GradientBoostingClassifier`** uses trees with a default depth of 3, balancing complexity and overfitting resistance.
+
+Gradient boosting iteratively minimizes a loss function by adding trees that focus on correcting residual errors.
 
 ---
 
 # Histogram-Based Gradient Boosting
-This method bins features into discrete intervals, speeding up computation. Missing values are handled naturally. Scikit-learn provides **`HistGradientBoostingClassifier`**, and popular alternatives include **XGBoost** and **LightGBM**.
+This method bins features into discrete intervals, allowing for faster computation of splits. Missing values are naturally handled by reserving one bin for them.
+
+Scikit-learn provides **`HistGradientBoostingClassifier`**, and popular alternatives include **XGBoost** and **LightGBM**.
 
 ---
 
 # K-Means Clustering
-K-means clustering groups data into \(k\) clusters:
+K-means clustering groups data into \( k \) clusters:
 1. Randomly initialize cluster centers.
 2. Assign samples to the nearest center.
 3. Update centers based on assigned samples.
 4. Repeat until centers stabilize.
 
-Use the **elbow method** to determine \(k\), observing where the inertia (sum of squared distances) significantly decreases.
+Use the **elbow method** to determine \( k \), observing where the inertia (sum of squared distances) significantly decreases.
 
 ---
 
